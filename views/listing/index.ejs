@@ -1,0 +1,30 @@
+<% layout("/layout/boilerplate") %>
+
+
+  <h2>All Listing...</h2>
+  <!-- <form method="get" action="/listings/new">
+        <button>Create new chat</button>
+    </form> -->
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+    <% for(let listing of allListings){ %>
+      <a href="/listings/<%= listing._id %>" class="listing-links">
+        <div class="card col">
+          <div class="card-img-overlay">abcs</div>
+          <img src="<%=listing.image.url%>" class="card-img-top" alt="listing-image" style="height: 20rem;">
+          <div class="card-body">
+            <p class="card-text">
+              <b>
+                <%= listing.title %>
+              </b> <br />
+               <%= listing.description %><br> 
+               <b>&#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") :"NA"%> / night </b><br> 
+              
+              <%= listing.location %><br>
+              <%= listing.country %><br>
+
+            </p>
+          </div>
+        </div>
+      </a>
+      <% } %>
+  </div>
